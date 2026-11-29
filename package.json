@@ -1,0 +1,7 @@
+{
+  "name": "juno-portfolio",
+  "private": true,
+  "scripts": {
+    "dev": "python -u -m http.server 8000 --bind 127.0.0.1"
+  }
+}
