@@ -1,35 +1,17 @@
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('.intro');
 const hero = document.querySelector('.hero');
-const typed = document.querySelector('[data-type]');
-const fullSubtitle = typed.textContent;
 const pageContent = document.querySelectorAll('.skip-link, .site-header, main, footer');
 
 function startHero() {
   intro.hidden = true;
   pageContent.forEach((element) => { element.inert = false; });
   hero.classList.add('hero-ready');
-  if (motion.matches) return;
-  const line = typed.parentElement;
-  line.setAttribute('aria-label', fullSubtitle);
-  typed.setAttribute('aria-hidden', 'true');
-  line.classList.add('typing');
-  let count = 0;
-  const timer = setInterval(() => {
-    typed.textContent = fullSubtitle.slice(0, ++count);
-    if (count === fullSubtitle.length || motion.matches) {
-      typed.textContent = fullSubtitle;
-      line.classList.remove('typing');
-      clearInterval(timer);
-    }
-  }, 45);
-  swingBadge(14, -18, -13);
 }
 
 if (motion.matches) startHero();
 else {
   pageContent.forEach((element) => { element.inert = true; });
-  typed.textContent = '';
   intro.addEventListener('animationend', (event) => {
     if (event.animationName === 'curtain') startHero();
   });
@@ -38,52 +20,50 @@ else {
   });
 }
 
-const badge = document.querySelector('.badge');
-const lanyard = document.querySelector('.lanyard');
-let badgeFrame = 0;
-let drag = null;
+const root = document.documentElement;
+const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+const themeToggle = document.querySelector('.theme-toggle');
 
-function positionBadge(x, y, angle) {
-  lanyard.style.setProperty('--x', x + 'px');
-  lanyard.style.setProperty('--y', y + 'px');
-  lanyard.style.setProperty('--angle', angle + 'deg');
+function isDarkTheme() {
+  return root.dataset.theme ? root.dataset.theme === 'dark' : systemTheme.matches;
 }
 
-function swingBadge(x, y, angle) {
-  cancelAnimationFrame(badgeFrame);
-  if (motion.matches) {
-    positionBadge(0, 0, 0);
-    return;
-  }
-
-  const start = performance.now();
-  function step(now) {
-    const elapsed = (now - start) / 1000;
-    const spring = Math.exp(-2.5 * elapsed) * Math.cos(11 * elapsed);
-    positionBadge(x * spring, y * spring, angle * spring);
-    if (elapsed < 2.1 && !motion.matches) badgeFrame = requestAnimationFrame(step);
-    else positionBadge(0, 0, 0);
-  }
-  badgeFrame = requestAnimationFrame(step);
+function updateThemeToggle() {
+  themeToggle.setAttribute('aria-pressed', String(isDarkTheme()));
 }
 
-badge.addEventListener('pointerdown', (event) => {
-  if (motion.matches || event.button !== 0 || drag) return;
-  cancelAnimationFrame(badgeFrame);
-  badge.setPointerCapture(event.pointerId);
-  drag = { pointer: event.pointerId, startX: event.clientX, startY: event.clientY, x: 0, y: 0 };
+updateThemeToggle();
+themeToggle.hidden = false;
+systemTheme.addEventListener('change', updateThemeToggle);
+themeToggle.addEventListener('click', () => {
+  root.dataset.theme = isDarkTheme() ? 'light' : 'dark';
+  updateThemeToggle();
+  try {
+    localStorage.setItem('portfolio-theme', root.dataset.theme);
+  } catch {}
 });
-badge.addEventListener('pointermove', (event) => {
-  if (drag?.pointer !== event.pointerId) return;
-  drag.x = Math.max(-110, Math.min(110, event.clientX - drag.startX));
-  drag.y = Math.max(-100, Math.min(100, event.clientY - drag.startY));
-  positionBadge(drag.x, drag.y, -drag.x * .13);
+
+const portrait = document.querySelector('.portrait');
+const portraitToggle = portrait.querySelector('.portrait-toggle');
+
+function trackSpotlight(event) {
+  if (event.pointerType !== 'mouse') return;
+  const bounds = portrait.getBoundingClientRect();
+  portrait.style.setProperty('--lens-x', (event.clientX - bounds.left) + 'px');
+  portrait.style.setProperty('--lens-y', (event.clientY - bounds.top) + 'px');
+  portrait.classList.add('is-spotlight');
+}
+
+portrait.addEventListener('pointerenter', trackSpotlight);
+portrait.addEventListener('pointermove', trackSpotlight);
+portrait.addEventListener('pointerleave', () => portrait.classList.remove('is-spotlight'));
+portrait.addEventListener('pointercancel', () => portrait.classList.remove('is-spotlight'));
+portraitToggle.addEventListener('click', (event) => {
+  if (event.pointerType === 'mouse') return;
+  const showing = portrait.classList.toggle('is-toggled');
+  portraitToggle.setAttribute('aria-pressed', String(showing));
 });
-badge.addEventListener('lostpointercapture', (event) => {
-  if (drag?.pointer !== event.pointerId) return;
-  swingBadge(drag.x, drag.y, -drag.x * .13);
-  drag = null;
-});
+portraitToggle.hidden = false;
 
 const header = document.querySelector('.site-header');
 const menu = document.querySelector('.menu-toggle');
@@ -136,6 +116,114 @@ function queueNav() {
 addEventListener('scroll', queueNav, { passive: true });
 addEventListener('resize', queueNav);
 updateNav();
+
+const projects = [
+  {
+    title: 'PawfectMatch',
+    summary: 'Database Manager · May 2025–Present',
+    image: null,
+    cover: ['Full-stack web', '25% lower load times'],
+    overview: 'PawfectMatch is a full-stack web project. My work focused on database performance and how data moves through the application.',
+    features: ['Database query optimization', 'Data flow improvements', 'Cross-device responsiveness'],
+    tech: [],
+    role: 'As database manager, I worked with front-end developers to optimize database queries and improve load times and responsiveness.',
+    links: [],
+  },
+  {
+    title: 'Career Compass',
+    summary: 'A career guidance platform that helps students explore career paths and discover college courses through a short questionnaire.',
+    image: {
+      src: 'Projects/Screenshot%202026-11-17%20211550.png',
+      alt: 'Career Compass homepage with a compass illustration and an invitation to start the questionnaire',
+      width: 1917,
+      height: 906,
+    },
+    overview: 'Career Compass is a career guidance platform for students deciding which college courses and career paths to explore.',
+    features: ['A short questionnaire about the student', 'College-course suggestions based on their answers'],
+    tech: ['Vercel hosting'],
+    role: 'Our team built the student-facing career guidance website.',
+    links: [
+      { label: 'Live Demo', url: 'https://careercompassbu.vercel.app/' },
+      { label: 'GitHub', url: 'https://github.com/cmta09052005-bit/career-compass.git' },
+    ],
+  },
+];
+
+const projectsPanel = document.querySelector('#projects');
+const projectCardTemplate = document.querySelector('#project-card-template');
+const projectOverview = document.querySelector('#project-overview');
+
+function renderProjectVisual(container, project) {
+  if (project.image) {
+    const image = document.createElement('img');
+    Object.assign(image, project.image);
+    image.loading = 'lazy';
+    image.className = 'project-cover project-screenshot';
+    container.replaceChildren(image);
+    return;
+  }
+
+  const cover = document.createElement('div');
+  cover.className = 'project-cover';
+  const category = document.createElement('span');
+  const name = document.createElement('strong');
+  const result = document.createElement('span');
+  [category.textContent, result.textContent] = project.cover;
+  name.textContent = project.title;
+  cover.append(category, name, result);
+  container.replaceChildren(cover);
+}
+
+function appendProjectLinks(container, links) {
+  links.forEach(({ label, url }) => {
+    const link = document.createElement('a');
+    link.className = 'button';
+    link.textContent = label;
+    link.href = url;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    container.append(link);
+  });
+}
+
+function renderOverviewList(list, values) {
+  list.replaceChildren(...values.map((value) => {
+    const item = document.createElement('li');
+    item.textContent = value;
+    return item;
+  }));
+}
+
+function showProjectOverview(project, trigger) {
+  projectOverview.querySelector('h2').textContent = project.title;
+  projectOverview.querySelector('[data-overview-description]').textContent = project.overview;
+  projectOverview.querySelector('[data-overview-role]').textContent = project.role;
+  renderOverviewList(projectOverview.querySelector('[data-overview-features]'), project.features);
+  const technology = projectOverview.querySelector('[data-overview-technology]');
+  technology.hidden = project.tech.length === 0;
+  renderOverviewList(technology.querySelector('ul'), project.tech);
+  const links = projectOverview.querySelector('[data-overview-links]');
+  links.replaceChildren();
+  links.hidden = project.links.length === 0;
+  appendProjectLinks(links, project.links);
+  renderProjectVisual(projectOverview.querySelector('[data-project-visual]'), project);
+  openPortfolioDialog(projectOverview, trigger);
+}
+
+projects.forEach((project) => {
+  const card = projectCardTemplate.content.firstElementChild.cloneNode(true);
+  card.querySelector('h3').textContent = project.title;
+  card.querySelector('p').textContent = project.summary;
+  renderProjectVisual(card.querySelector('[data-project-visual]'), project);
+  appendProjectLinks(card.querySelector('.actions'), project.links);
+
+  const trigger = card.querySelector('button');
+  trigger.setAttribute('aria-label', 'View ' + project.title + ' overview');
+  card.addEventListener('click', (event) => {
+    if (!event.target.closest('a') && !projectOverview.open) showProjectOverview(project, trigger);
+  });
+  projectsPanel.append(card);
+});
 
 if ('IntersectionObserver' in window && !motion.matches) {
   const observer = new IntersectionObserver((entries) => {
@@ -223,44 +311,69 @@ document.querySelectorAll('[data-open-tab]').forEach((link) => {
 const lightbox = document.querySelector('.lightbox');
 const lightboxImage = lightbox.querySelector('img');
 const lightboxTitle = lightbox.querySelector('figcaption');
+function openImagePreview(src, title, alt = title) {
+  lightboxImage.src = src;
+  lightboxImage.alt = alt;
+  lightboxTitle.textContent = title;
+  lightbox.showModal();
+}
+
 document.querySelectorAll('[data-certificate]').forEach((link) => {
   link.addEventListener('click', (event) => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
-    lightboxImage.src = link.href;
-    lightboxTitle.textContent = link.querySelector('strong').textContent;
-    lightboxImage.alt = lightboxTitle.textContent;
-    lightbox.showModal();
+    openImagePreview(link.href, link.querySelector('strong').textContent);
   });
 });
 
-const details = {
-  perfectmatch: {
-    title: 'PerfectMatch',
-    date: 'May 2025–Present',
-    role: 'Database Manager · Full-Stack Web',
-    result: '25% lower load times',
-    focus: 'Database query optimization · Data flow · Cross-device responsiveness',
-    description: 'I collaborated with front-end developers to optimize database queries and data flow, improving load times and responsiveness across devices.',
-  },
-  java: {
-    title: 'Java Programming Trainee',
-    date: 'January 2025–Present',
-    role: 'Java Programming NC3',
-    result: '240 hours of training',
-    focus: 'Object-oriented programming · Debugging · Database-driven applications',
-    description: 'I developed and debugged Java applications using object-oriented programming and designed and tested database-driven applications for training projects.',
-  },
-};
-const projectDialog = document.querySelector('.project-dialog');
-document.querySelectorAll('[data-project]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const project = details[button.dataset.project];
-    projectDialog.querySelector('h2').textContent = project.title;
-    for (const key of ['date', 'role', 'result', 'description', 'focus']) {
-      projectDialog.querySelector('[data-project-' + key + ']').textContent = project[key];
+const cvDialog = document.querySelector('#cv-dialog');
+const cvPage = cvDialog.querySelector('.cv-page');
+
+async function loadCvPreview() {
+  if (cvPage.hasAttribute('src')) return;
+  cvPage.src = cvPage.dataset.src;
+  try {
+    await cvPage.decode();
+    cvPage.hidden = false;
+  } catch {
+    cvDialog.querySelector('[data-cv-error]').hidden = false;
+  } finally {
+    cvDialog.querySelector('[data-cv-loading]').hidden = true;
+  }
+}
+
+document.querySelectorAll('[data-view-cv]').forEach((link) => {
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    cvDialog.querySelectorAll('[data-cv-open]').forEach((openLink) => {
+      openLink.href = link.href;
+    });
+    cvDialog.querySelector('[data-cv-download]').href = link.href;
+    openPortfolioDialog(cvDialog, link);
+    loadCvPreview();
+  });
+});
+
+function openPortfolioDialog(dialog, trigger) {
+  trigger.focus({ preventScroll: true });
+  dialog.showModal();
+  dialog.querySelector('.portfolio-dialog-content').scrollTop = 0;
+}
+
+document.querySelectorAll('.portfolio-dialog').forEach((dialog) => {
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab') return;
+    const controls = [...dialog.querySelectorAll('button, a[href], [tabindex="0"]')].filter((control) => !control.closest('[hidden]'));
+    const first = controls[0];
+    const last = controls[controls.length - 1];
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault();
+      first.focus();
     }
-    projectDialog.showModal();
   });
 });
 
