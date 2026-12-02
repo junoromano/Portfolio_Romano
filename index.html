@@ -4,13 +4,23 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="The IT portfolio of Juno Alligah Romano, a BS Information Technology student at Bicol University Polangui.">
-  <meta name="theme-color" content="#0e0b0e">
   <title>Juno Romano | IT Portfolio</title>
+  <script>
+    document.documentElement.classList.add('js');
+    try {
+      const theme = localStorage.getItem('portfolio-theme');
+      if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+    } catch {}
+  </script>
   <link rel="stylesheet" href="Style.css">
-  <script>document.documentElement.classList.add('js');</script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
+  <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
+    <symbol id="facebook-icon" viewBox="0 0 24 24"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14Z"/></symbol>
+    <symbol id="linkedin-icon" viewBox="0 0 24 24"><path d="M6.5 8.4a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8ZM5 10h3v9H5v-9Zm5 0h3v1.2c.5-.9 1.4-1.5 2.8-1.5 2.7 0 3.2 1.8 3.2 4V19h-3v-4.7c0-1.2-.2-2-1.4-2-1.3 0-1.6 1-1.6 2V19h-3v-9Z"/></symbol>
+    <symbol id="github-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
+  </svg>
   <div class="intro" aria-hidden="true">
     <div class="intro-content">
       <div class="intro-icons">
@@ -33,6 +43,10 @@
       <a href="#portfolio">Portfolio</a>
       <a href="#contact">Contact</a>
     </nav>
+    <button class="icon-button theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
+      <svg class="theme-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M20.5 14.1A9 9 0 0 1 9.9 3.5a9 9 0 1 0 10.6 10.6Z"/></svg>
+      <svg class="theme-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+    </button>
   </header>
 
   <main id="main">
@@ -40,17 +54,13 @@
       <div class="hero-copy">
         <p class="eyebrow">✦ Juno Alligah Romano</p>
         <h1 id="hero-title"><span>Information</span><span>Technology</span></h1>
-        <p class="typed"><span data-type>BSIT student · Class of July 2027</span><span class="caret" aria-hidden="true"></span></p>
         <p class="hero-description">I’m an IT student at Bicol University Polangui interested in cybersecurity, networking, system administration, and embedded systems.</p>
-        <ul class="chips"><li>Networking</li><li>Java</li><li>Arduino</li></ul>
       </div>
-      <div class="badge-stage">
-        <div class="lanyard" aria-hidden="true">
-          <div class="lanyard-strap">JUNO ROMANO&nbsp; · &nbsp;BSIT&nbsp; · &nbsp;JUNO ROMANO</div>
-          <div class="lanyard-clip"></div>
-          <div class="badge"><img src="assets/images/juno-romano.webp" width="800" height="800" alt="" draggable="false" fetchpriority="high"></div>
-        </div>
-      </div>
+      <figure class="portrait">
+        <img src="assets/images/juno-romano.webp" width="800" height="800" alt="Juno Alligah Romano" draggable="false" fetchpriority="high">
+        <img class="portrait-alternate" src="MyPicture/IMG_7974.jpeg" width="896" height="896" alt="" draggable="false">
+        <button class="portrait-toggle" type="button" aria-label="Toggle alternate portrait" aria-pressed="false" hidden></button>
+      </figure>
       <a class="scroll-cue" href="#about">Scroll <span aria-hidden="true">↓</span></a>
     </section>
 
@@ -62,7 +72,7 @@
           <p class="intro-copy">I’m building a foundation in software development, networking, database management, and embedded systems. I want to apply what I’ve learned and build reliable solutions while continuing to grow through hands-on work.</p>
           <div class="callout">BS Information Technology · Bicol University Polangui · Expected July 2027</div>
           <div class="actions">
-            <a class="button solid" href="assets/cv/CV.pdf" download="Juno-Romano-CV.pdf">Download CV</a>
+            <a class="button solid" href="assets/cv/CV.pdf" data-view-cv aria-haspopup="dialog" aria-controls="cv-dialog">View CV</a>
             <a class="button" href="#portfolio" data-open-tab="projects">View Projects</a>
           </div>
         </div>
@@ -71,15 +81,31 @@
         </figure>
       </div>
       <div class="stats" data-reveal>
-        <a href="#portfolio" data-open-tab="projects"><span>◇</span><strong>1</strong><small>Full-stack project</small><span>↗</span></a>
-        <a href="#portfolio" data-open-tab="certificates"><span>◎</span><strong>6</strong><small>Certificate images</small><span>↗</span></a>
-        <a href="#portfolio" data-open-tab="projects"><span>◷</span><strong>240</strong><small>Java training hours</small><span>↗</span></a>
+        <a class="card-hover" href="#portfolio" data-open-tab="projects"><span>◇</span><strong>2</strong><small>Web projects</small><span>↗</span></a>
+        <a class="card-hover" href="#portfolio" data-open-tab="certificates"><span>◎</span><strong>6</strong><small>Certificate images</small><span>↗</span></a>
+        <a class="card-hover" href="#portfolio" data-open-tab="certificates"><span>◷</span><strong>240</strong><small>Java training hours</small><span>↗</span></a>
       </div>
-      <details class="education" data-reveal>
-        <summary>Education and interests</summary>
-        <p>Tabaco National High School · Senior High School (STEM), July 2023 · Junior High School, July 2021</p>
-        <p>Cybersecurity and ethical hacking, networking and system administration, embedded systems and Arduino projects.</p>
-      </details>
+      <section class="education" aria-labelledby="education-title">
+        <h3 id="education-title">Education</h3>
+        <ul>
+          <li><strong>Bicol University Polangui</strong><span>BS Information Technology · Expected July 2027</span></li>
+          <li><strong>Tabaco National High School</strong><span>Senior High School (STEM) · July 2023</span><span>Junior High School · July 2021</span></li>
+        </ul>
+      </section>
+    </section>
+
+    <section id="interests" class="section shell" aria-labelledby="interests-title">
+      <header class="section-heading" data-reveal><h2 id="interests-title">Interests &amp; Skills</h2></header>
+      <div class="interest-grid">
+        <div class="card interest-group card-hover" data-reveal>
+          <h3>Skills</h3>
+          <ul class="chips"><li class="card-hover" tabindex="0">Canva</li><li class="card-hover" tabindex="0">Figma</li><li class="card-hover" tabindex="0">Subnetting and IP addressing</li><li class="card-hover" tabindex="0">Router and switch configuration</li><li class="card-hover" tabindex="0">Network troubleshooting</li><li class="card-hover" tabindex="0">Cisco Packet Tracer</li><li class="card-hover" tabindex="0">Microsoft Excel</li><li class="card-hover" tabindex="0">Microsoft Word</li><li class="card-hover" tabindex="0">Linux / Ubuntu basics</li></ul>
+        </div>
+        <div class="card interest-group card-hover" data-reveal>
+          <h3>Interests</h3>
+          <ul class="chips"><li class="card-hover" tabindex="0">Networking</li><li class="card-hover" tabindex="0">Cybersecurity and ethical hacking</li><li class="card-hover" tabindex="0">System administration</li><li class="card-hover" tabindex="0">Embedded systems</li><li class="card-hover" tabindex="0">Arduino and electronics tinkering</li></ul>
+        </div>
+      </div>
     </section>
 
     <section id="portfolio" class="section shell" aria-labelledby="portfolio-title">
@@ -94,73 +120,72 @@
       </div>
 
       <section class="tab-panel card-grid" id="projects" aria-labelledby="tab-projects">
-        <article class="card project" data-reveal>
-          <div class="project-cover"><span>Full-stack web</span><strong>PerfectMatch</strong><span>25% lower load times</span></div>
-          <div class="project-copy"><h3>PerfectMatch</h3><p>Database Manager · May 2025–Present</p><button class="button" type="button" data-project="perfectmatch">Details <span aria-hidden="true">↗</span></button></div>
-        </article>
-        <article class="card project" data-reveal>
-          <div class="project-cover"><span>Java Programming NC3</span><strong>Java training</strong><span>240 hours completed</span></div>
-          <div class="project-copy"><h3>Java Programming Trainee</h3><p>January 2025–Present</p><button class="button" type="button" data-project="java">Details <span aria-hidden="true">↗</span></button></div>
-        </article>
+        <noscript><p>PawfectMatch and Career Compass project overviews require JavaScript.</p></noscript>
       </section>
 
       <section class="tab-panel card-grid" id="certificates" aria-labelledby="tab-certificates">
-        <article class="card certificate">
+        <article class="card certificate card-hover">
           <a href="Certificates/Juno%20Alligah%20Romano_page-0001.jpg" data-certificate>
             <img src="Certificates/Juno%20Alligah%20Romano_page-0001.jpg" width="1755" height="1240" loading="lazy" alt="">
             <span class="certificate-caption"><strong>Mastering Excel Dashboard</strong><small>KOENIG</small></span>
           </a>
         </article>
-        <article class="card certificate">
+        <article class="card certificate card-hover">
           <a href="Certificates/Juno%20Alligah%20Romano%20%281%29_page-0001.jpg" data-certificate>
             <img src="Certificates/Juno%20Alligah%20Romano%20%281%29_page-0001.jpg" width="1755" height="1240" loading="lazy" alt="">
             <span class="certificate-caption"><strong>AI For End Users</strong><small>KOENIG</small></span>
           </a>
         </article>
-        <article class="card certificate">
+        <article class="card certificate card-hover">
           <a href="Certificates/Juno%20Alligah%20Romano%20%282%29_page-0001.jpg" data-certificate>
             <img src="Certificates/Juno%20Alligah%20Romano%20%282%29_page-0001.jpg" width="1755" height="1240" loading="lazy" alt="">
             <span class="certificate-caption"><strong>Oracle Database Programming with PL/SQL</strong><small>KOENIG</small></span>
           </a>
         </article>
-        <article class="card certificate">
+        <article class="card certificate card-hover">
           <a href="Certificates/Juno%20Alligah%20Romano%20%283%29_page-0001.jpg" data-certificate>
             <img src="Certificates/Juno%20Alligah%20Romano%20%283%29_page-0001.jpg" width="1755" height="1240" loading="lazy" alt="">
             <span class="certificate-caption"><strong>Harnessing Generative AI Tools</strong><small>KOENIG</small></span>
           </a>
         </article>
-        <article class="card certificate">
+        <article class="card certificate card-hover">
           <a href="Certificates/Digital_Awareness_certificate_junoalligahromano0306-gmail-com_6c1b5309-ac32-4469-9d93-6ded320c7e96%20%281%29_page-0001.jpg" data-certificate>
             <img src="Certificates/Digital_Awareness_certificate_junoalligahromano0306-gmail-com_6c1b5309-ac32-4469-9d93-6ded320c7e96%20%281%29_page-0001.jpg" width="1938" height="1313" loading="lazy" alt="">
             <span class="certificate-caption"><strong>Digital Awareness</strong><small>Cisco Networking Academy</small></span>
           </a>
         </article>
-        <article class="card certificate">
+        <article class="card certificate card-hover">
           <a href="Certificates/Digital_Safety_and_Security_Awareness_certificate_junoalligahromano0306-gmail-com_6e944e70-7aca-4438-8e26-0e193dcf8f92%20%281%29_page-0001.jpg" data-certificate>
             <img src="Certificates/Digital_Safety_and_Security_Awareness_certificate_junoalligahromano0306-gmail-com_6e944e70-7aca-4438-8e26-0e193dcf8f92%20%281%29_page-0001.jpg" width="1938" height="1313" loading="lazy" alt="">
             <span class="certificate-caption"><strong>Digital Safety and Security Awareness</strong><small>Cisco Networking Academy</small></span>
           </a>
         </article>
         <article class="card certificate-text"><h3>Programming (Java) NCIII</h3><p>OLLOPA Corporation</p></article>
+        <article class="card certificate-text card-hover">
+          <div class="project-cover"><span>Java Programming NC3</span><strong>Java training</strong><span>240 hours completed</span></div>
+          <div class="project-copy">
+            <h3>Java Programming Trainee</h3>
+            <p>January 2025–Present</p>
+            <p>I developed and debugged Java applications using object-oriented programming and designed and tested database-driven applications for training projects.</p>
+          </div>
+        </article>
       </section>
 
       <section class="tab-panel" id="stack" aria-labelledby="tab-stack">
         <ul class="skill-grid">
-          <li class="card skill"><span class="icon-tile"><img src="assets/icons/html5.jpg" width="36" height="36" alt="" loading="lazy"></span><span>HTML5</span></li>
-          <li class="card skill"><span class="icon-tile"><img src="assets/icons/sql.jpg" width="36" height="36" alt="" loading="lazy"></span><span>SQL</span></li>
-          <li class="card skill"><span class="icon-tile"><img src="assets/icons/figma.png" width="36" height="36" alt="" loading="lazy"></span><span>Figma</span></li>
-          <li class="card skill"><span class="icon-tile"><img src="assets/icons/canva.jpg" width="36" height="36" alt="" loading="lazy"></span><span>Canva</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">PT</span><span>Cisco Packet Tracer</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">IP</span><span>Subnetting and IP addressing</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">LAN</span><span>Router and switch configuration</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">NET</span><span>Network troubleshooting</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">C++</span><span>C++</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">Java</span><span>Java</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">C#</span><span>C#</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">I/O</span><span>Arduino</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">XL</span><span>Microsoft Excel</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">W</span><span>Microsoft Word</span></li>
-          <li class="card skill"><span class="skill-monogram" aria-hidden="true">CLI</span><span>Linux / Ubuntu</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="assets/icons/html5.jpg" width="36" height="36" alt="" loading="lazy"></span><span>HTML5</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="assets/icons/sql.jpg" width="36" height="36" alt="" loading="lazy"></span><span>SQL</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images.jpg" width="36" height="36" alt="" loading="lazy"></span><span>C++</span></li>
+          <li class="card skill card-hover"><span class="skill-monogram" aria-hidden="true">Java</span><span>Java</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images.png" width="36" height="36" alt="" loading="lazy"></span><span>C#</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%281%29.jpg" width="36" height="36" alt="" loading="lazy"></span><span>JavaScript</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%281%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Next.js</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%282%29.png" width="36" height="36" alt="" loading="lazy"></span><span>GitHub</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%283%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Git</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%284%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Vercel</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%285%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Node.js</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%286%29.png" width="36" height="36" alt="" loading="lazy"></span><span>PostgreSQL</span></li>
+          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%287%29.png" width="36" height="36" alt="" loading="lazy"></span><span>MongoDB</span></li>
         </ul>
       </section>
     </section>
@@ -183,22 +208,80 @@
             <div><span class="icon-tile"><img src="assets/icons/phone.png" width="32" height="32" alt="" loading="lazy"></span><p><strong>Phone</strong><a href="tel:+639304745993">+63 930 474 5993</a></p></div>
             <div><span class="icon-tile"><img src="assets/icons/location.png" width="32" height="32" alt="" loading="lazy"></span><p><strong>Location</strong>Tabaco City, Albay, Philippines</p></div>
           </address>
+          <div class="social-links" role="group" aria-label="Social links">
+            <a class="icon-button" href="https://www.facebook.com/junoalligah.romano" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg fill="currentColor" aria-hidden="true"><use href="#facebook-icon"/></svg></a>
+            <a class="icon-button" href="https://www.linkedin.com/in/juno-alligah-romano-4a409b389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg fill="currentColor" aria-hidden="true"><use href="#linkedin-icon"/></svg></a>
+            <a class="icon-button" href="https://github.com/junoromano" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg fill="currentColor" aria-hidden="true"><use href="#github-icon"/></svg></a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="shell site-footer"><p>© 2026 Juno Alligah Romano</p><a href="#home">Back to top ↑</a></footer>
+  <footer class="shell site-footer">
+    <p>© 2026 Juno Alligah Romano</p>
+    <div class="social-links" role="group" aria-label="Social links">
+      <a class="icon-button" href="https://www.facebook.com/junoalligah.romano" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg fill="currentColor" aria-hidden="true"><use href="#facebook-icon"/></svg></a>
+      <a class="icon-button" href="https://www.linkedin.com/in/juno-alligah-romano-4a409b389/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg fill="currentColor" aria-hidden="true"><use href="#linkedin-icon"/></svg></a>
+      <a class="icon-button" href="https://github.com/junoromano" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"><svg fill="currentColor" aria-hidden="true"><use href="#github-icon"/></svg></a>
+    </div>
+    <a href="#home">Back to top ↑</a>
+  </footer>
 
   <dialog class="lightbox" aria-labelledby="lightbox-title">
-    <button class="close-dialog" type="button" aria-label="Close certificate">×</button>
+    <button class="close-dialog" type="button" aria-label="Close image preview">×</button>
     <figure><img alt=""><figcaption id="lightbox-title"></figcaption></figure>
   </dialog>
-  <dialog class="project-dialog card" aria-labelledby="project-dialog-title">
-    <button class="close-dialog" type="button" aria-label="Close project details">×</button>
-    <div class="project-detail">
-      <div><p class="eyebrow" data-project-date></p><h2 id="project-dialog-title"></h2><p data-project-description></p></div>
-      <div class="project-summary"><div class="project-cover"><span data-project-role></span><strong data-project-result></strong></div><p class="card" data-project-focus></p></div>
+  <template id="project-card-template">
+    <article class="card project card-hover" data-overview-card data-reveal>
+      <div data-project-visual></div>
+      <div class="project-copy">
+        <h3></h3>
+        <p></p>
+        <div class="actions">
+          <button class="button solid" type="button" aria-haspopup="dialog" aria-controls="project-overview">View Overview</button>
+        </div>
+      </div>
+    </article>
+  </template>
+
+  <dialog id="project-overview" class="portfolio-dialog card" aria-labelledby="project-overview-title">
+    <button class="close-dialog" type="button" aria-label="Close project overview" autofocus>×</button>
+    <div class="portfolio-dialog-content project-overview-content">
+      <div class="project-overview-copy">
+        <h2 id="project-overview-title"></h2>
+        <p data-overview-description></p>
+        <section aria-labelledby="project-features">
+          <h3 id="project-features">Project highlights</h3>
+          <ul data-overview-features></ul>
+        </section>
+        <section aria-labelledby="project-tech" data-overview-technology>
+          <h3 id="project-tech">Technology</h3>
+          <ul class="chips"></ul>
+        </section>
+        <section aria-labelledby="project-role">
+          <h3 id="project-role">Contribution</h3>
+          <p data-overview-role></p>
+        </section>
+        <div class="actions" data-overview-links></div>
+      </div>
+      <div class="project-overview-visual" data-project-visual></div>
+    </div>
+  </dialog>
+
+  <dialog id="cv-dialog" class="portfolio-dialog card" aria-labelledby="cv-title">
+    <header class="cv-header">
+      <h2 id="cv-title">Curriculum Vitae</h2>
+      <button class="close-dialog" type="button" aria-label="Close CV preview" autofocus>×</button>
+      <div class="actions">
+        <a class="button" data-cv-open target="_blank" rel="noopener noreferrer">Open in new tab</a>
+        <a class="button solid" data-cv-download download="Juno-Romano-CV.pdf">Download CV</a>
+      </div>
+    </header>
+    <div class="portfolio-dialog-content cv-content" role="region" aria-label="CV pages" tabindex="0">
+      <p data-cv-loading role="status">Loading CV preview…</p>
+      <p data-cv-error role="alert" hidden>The CV preview could not load. <a data-cv-open target="_blank" rel="noopener noreferrer">Open in new tab</a>.</p>
+      <img class="cv-page" data-src="assets/cv/cv-page-1.png" width="1653" height="2339" alt="Juno Alligah Romano’s curriculum vitae, page 1 of 1" hidden>
     </div>
   </dialog>
 </body>
