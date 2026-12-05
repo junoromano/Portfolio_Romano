@@ -124,19 +124,7 @@ function setupProgress() {
   update();
 }
 
-function setupIntro() {
-  const intro = document.querySelector('.motion-intro');
-  if (!intro || reducedMotion.matches || location.hash || location.search) return false;
-  try {
-    if (sessionStorage.getItem('portfolio-intro-seen')) return false;
-    sessionStorage.setItem('portfolio-intro-seen', 'true');
-  } catch { return false; }
-  document.documentElement.classList.add('show-motion-intro');
-  setTimeout(() => document.documentElement.classList.remove('show-motion-intro'), 1100);
-  return true;
-}
-
-function revealHero(delay) {
+function revealHero() {
   const lines = [...document.querySelectorAll('.hero-copy > .hero-motion-mask .hero-motion-line')];
   if (reducedMotion.matches) {
     lines.forEach((line) => line.animate([{ opacity: .65 }, { opacity: 1 }], 400));
@@ -156,14 +144,14 @@ function revealHero(delay) {
       text.textContent = word;
       mask.append(text);
       text.animate([{ opacity: .55, transform: 'translateY(105%)' }, { opacity: 1, transform: 'translateY(0)' }], {
-        duration: 470, delay: delay + index++ * stagger, easing: 'ease-out', fill: 'backwards',
+        duration: 470, delay: index++ * stagger, easing: 'ease-out', fill: 'backwards',
       });
       return position ? [' ', mask] : [mask];
     }));
   });
 }
 
-function setupRoleTyping(delay) {
+function setupRoleTyping() {
   const line = document.querySelector('.role-text');
   if (!line) return;
   const roles = ['Cybersecurity Enthusiast', 'SQL & Database Developer', 'Back-End Developer'];
@@ -209,11 +197,11 @@ function setupRoleTyping(delay) {
   if (reducedMotion.matches) sync();
   else {
     render();
-    if (!document.hidden) timer = setTimeout(tick, delay + 120);
+    if (!document.hidden) timer = setTimeout(tick, 120);
   }
 }
 
-function setupTitleTyping(delay) {
+function setupTitleTyping() {
   const title = document.querySelector('#hero-title');
   if (!title || reducedMotion.matches || document.hidden || !title.animate) return;
   const lines = [...title.querySelectorAll('.hero-motion-line')];
@@ -232,11 +220,11 @@ function setupTitleTyping(delay) {
   });
   // The originals keep their dimensions and restore automatically if typing stops.
   const masks = lines.map((line) => line.animate([{ opacity: 0 }, { opacity: 0 }], {
-    duration, delay, fill: 'backwards',
+    duration, fill: 'backwards',
   }));
   overlays.forEach(({ overlay }) => overlay.animate([
     { opacity: 1 }, { opacity: 1 },
-  ], { duration, delay }).finished.then(() => overlay.remove()));
+  ], { duration }).finished.then(() => overlay.remove()));
 
   function finish() {
     window.clearTimeout(timer);
@@ -265,7 +253,7 @@ function setupTitleTyping(delay) {
   }
   document.addEventListener('visibilitychange', onVisibility);
   reducedMotion.addEventListener('change', onPreference);
-  timer = setTimeout(tick, delay + 28);
+  timer = setTimeout(tick, 28);
 }
 
 export function pointerFrame(target, update) {
@@ -385,10 +373,16 @@ function setupCards() {
 export function setupMotion() {
   setupPageMotion();
   setupProgress();
-  const introDelay = setupIntro() ? 550 : 0;
-  revealHero(introDelay);
-  setupTitleTyping(introDelay);
-  setupRoleTyping(introDelay);
+  function startHero() {
+    revealHero();
+    setupTitleTyping();
+    setupRoleTyping();
+  }
+  if (document.querySelector('.motion-intro')) {
+    document.addEventListener('portfolio-intro-finished', startHero, { once: true });
+  } else {
+    startHero();
+  }
   setupReveal();
   setupStarfield(reducedMotion);
   setupCards();

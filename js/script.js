@@ -1,6 +1,6 @@
 import { projects, renderProjectVisual, appendProjectLinks } from './projects.js';
 import { renderHobbies, renderTechnologies } from './sections.js';
-import { setupMotion, setupNavIndicator, setupSmoothScroll, reducedMotion, pointerFrame } from './motion.js?v=8';
+import { setupMotion, setupNavIndicator, setupSmoothScroll, reducedMotion, pointerFrame } from './motion.js?v=9';
 
 const root = document.documentElement;
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');

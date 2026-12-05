@@ -576,32 +576,32 @@ main { overflow-x: clip; }
 .motion-counter-value { opacity: 0; }
 .motion-counter-display { position: absolute; inset: 0 auto auto 0; white-space: nowrap; }
 
-.motion-intro { display: none; }
-@media (prefers-reduced-motion: no-preference) {
-  .show-motion-intro .motion-intro {
-    position: fixed;
-    inset: 0;
-    z-index: 10;
-    display: grid;
-    place-items: center;
-    padding: var(--space-4);
-    background: var(--background);
-    color: var(--text);
-    pointer-events: none;
-    animation: motion-intro-out 380ms 640ms ease-in both;
-  }
-  .motion-intro span {
-    text-align: center;
-    font: 700 var(--type-h3) var(--display);
-    animation: motion-intro-in 480ms ease-out both;
-  }
-  body:has(:focus-visible) .motion-intro { display: none; }
+html:has(.motion-intro) { overflow-y: hidden; scrollbar-gutter: stable; }
+body:has(> .motion-intro:not(.is-leaving)) > :is(.skip-link, .site-header, main, .site-footer),
+body:has(> .motion-intro) .hero-copy { visibility: hidden; }
+
+.motion-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+  background: var(--background);
+  color: var(--text);
 }
-@keyframes motion-intro-in { from { opacity: 0; transform: translateY(12px); } }
-@keyframes motion-intro-out { to { opacity: 0; transform: translateY(-12px); } }
+.motion-intro span {
+  text-align: center;
+  font: 700 var(--type-h3) var(--display);
+  animation: motion-intro-in 480ms ease-out both;
+}
+.motion-intro.is-leaving { animation: motion-intro-out 700ms ease-in-out both; }
+@keyframes motion-intro-in { from { opacity: .7; transform: translateY(12px); } }
+@keyframes motion-intro-out { to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) {
   :is(.project, .hobby-card, .skill).card-hover { --card-hover-lift: 0px; }
+  .motion-intro.is-leaving { animation: motion-intro-out 180ms ease-out both !important; }
   .motion-page-leaving { animation: motion-page-fade-out 170ms ease-in both !important; }
   .motion-page-entering { animation: motion-page-fade-in 220ms ease-out both !important; }
 }

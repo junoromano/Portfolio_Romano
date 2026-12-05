@@ -12,13 +12,49 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="Style.css?v=portfolio-motion-8">
-  <script src="js/script.js?v=portfolio-motion-8" type="module"></script>
-  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <link rel="stylesheet" href="Style.css?v=portfolio-motion-9">
+  <script src="js/script.js?v=portfolio-motion-9" type="module"></script>
+  <noscript>
+    <style>
+      html:has(.motion-intro) { overflow-y: auto !important; }
+      .motion-intro { display: none !important; }
+      body:has(> .motion-intro) :is(.skip-link, .site-header, main, .site-footer, .hero-copy) { visibility: visible !important; }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    </style>
+  </noscript>
 </head>
 <body>
-  <canvas class="starfield" aria-hidden="true"></canvas>
   <div class="motion-intro" aria-hidden="true"><span>Juno Alligah Romano</span></div>
+  <script>
+    (() => {
+      const INTRO_DURATION_MS = 3000;
+      const REDUCED_INTRO_DURATION_MS = 600;
+      const intro = document.querySelector('.motion-intro');
+      let seen = false;
+      try { seen = sessionStorage.getItem('portfolio-intro-seen') === 'true'; } catch {}
+      if (seen || location.hash || location.search) {
+        intro.remove();
+        return;
+      }
+
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const duration = reduced ? REDUCED_INTRO_DURATION_MS : INTRO_DURATION_MS;
+      const painted = new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      const minimumTime = painted.then(() => new Promise((resolve) => setTimeout(resolve, duration)));
+      const loaded = document.readyState === 'complete'
+        ? Promise.resolve()
+        : new Promise((resolve) => addEventListener('load', resolve, { once: true }));
+
+      Promise.all([minimumTime, loaded]).then(async () => {
+        intro.classList.add('is-leaving');
+        await Promise.allSettled((intro.getAnimations?.() ?? []).map((animation) => animation.finished));
+        try { sessionStorage.setItem('portfolio-intro-seen', 'true'); } catch {}
+        intro.remove();
+        document.dispatchEvent(new Event('portfolio-intro-finished'));
+      });
+    })();
+  </script>
+  <canvas class="starfield" aria-hidden="true"></canvas>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
     <symbol id="facebook-icon" viewBox="0 0 24 24"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14Z"/></symbol>
     <symbol id="linkedin-icon" viewBox="0 0 24 24"><path d="M6.5 8.4a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8ZM5 10h3v9H5v-9Zm5 0h3v1.2c.5-.9 1.4-1.5 2.8-1.5 2.7 0 3.2 1.8 3.2 4V19h-3v-4.7c0-1.2-.2-2-1.4-2-1.3 0-1.6 1-1.6 2V19h-3v-9Z"/></symbol>
