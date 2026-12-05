@@ -1,24 +1,6 @@
-const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const intro = document.querySelector('.intro');
-const hero = document.querySelector('.hero');
-const pageContent = document.querySelectorAll('.skip-link, .site-header, main, footer');
-
-function startHero() {
-  intro.hidden = true;
-  pageContent.forEach((element) => { element.inert = false; });
-  hero.classList.add('hero-ready');
-}
-
-if (motion.matches) startHero();
-else {
-  pageContent.forEach((element) => { element.inert = true; });
-  intro.addEventListener('animationend', (event) => {
-    if (event.animationName === 'curtain') startHero();
-  });
-  motion.addEventListener('change', () => {
-    if (motion.matches && !intro.hidden) startHero();
-  });
-}
+import { projects, renderProjectVisual, appendProjectLinks } from './projects.js';
+import { renderHobbies, renderTechnologies } from './sections.js';
+import { setupMotion, setupNavIndicator, setupSmoothScroll, reducedMotion, pointerFrame } from './motion.js?v=8';
 
 const root = document.documentElement;
 const systemTheme = matchMedia('(prefers-color-scheme: dark)');
@@ -55,9 +37,13 @@ function trackSpotlight(event) {
 }
 
 portrait.addEventListener('pointerenter', trackSpotlight);
-portrait.addEventListener('pointermove', trackSpotlight);
-portrait.addEventListener('pointerleave', () => portrait.classList.remove('is-spotlight'));
-portrait.addEventListener('pointercancel', () => portrait.classList.remove('is-spotlight'));
+const cancelSpotlight = pointerFrame(portrait, trackSpotlight);
+function clearSpotlight() {
+  cancelSpotlight();
+  portrait.classList.remove('is-spotlight');
+}
+portrait.addEventListener('pointerleave', clearSpotlight);
+portrait.addEventListener('pointercancel', clearSpotlight);
 portraitToggle.addEventListener('click', (event) => {
   if (event.pointerType === 'mouse') return;
   const showing = portrait.classList.toggle('is-toggled');
@@ -96,17 +82,21 @@ header.addEventListener('keydown', (event) => {
 });
 compact.addEventListener('change', closeMenu);
 
+const updateUnderline = setupNavIndicator(nav);
 let queued = false;
+let activeIndex;
 function updateNav() {
   queued = false;
   const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
   const index = atBottom ? sections.length - 1 : sections.findLastIndex(
     (section) => section.getBoundingClientRect().top <= innerHeight * .32
   );
-  navLinks.forEach((link, i) => {
-    if (i === Math.max(0, index)) link.setAttribute('aria-current', 'location');
-    else link.removeAttribute('aria-current');
-  });
+  const next = Math.max(0, index);
+  if (next === activeIndex) return;
+  nav.querySelector('[aria-current]')?.removeAttribute('aria-current');
+  activeIndex = next;
+  navLinks[next].setAttribute('aria-current', 'location');
+  updateUnderline(navLinks[next]);
 }
 function queueNav() {
   if (queued) return;
@@ -115,100 +105,14 @@ function queueNav() {
 }
 addEventListener('scroll', queueNav, { passive: true });
 addEventListener('resize', queueNav);
+if ('IntersectionObserver' in window) {
+  const sectionObserver = new IntersectionObserver(queueNav);
+  sections.forEach((section) => sectionObserver.observe(section));
+}
 updateNav();
-
-const projects = [
-  {
-    title: 'PawfectMatch',
-    summary: 'Database Manager · May 2025–Present',
-    image: null,
-    cover: ['Full-stack web', '25% lower load times'],
-    overview: 'PawfectMatch is a full-stack web project. My work focused on database performance and how data moves through the application.',
-    features: ['Database query optimization', 'Data flow improvements', 'Cross-device responsiveness'],
-    tech: [],
-    role: 'As database manager, I worked with front-end developers to optimize database queries and improve load times and responsiveness.',
-    links: [],
-  },
-  {
-    title: 'Career Compass',
-    summary: 'A career guidance platform that helps students explore career paths and discover college courses through a short questionnaire.',
-    image: {
-      src: 'Projects/Screenshot%202026-11-17%20211550.png',
-      alt: 'Career Compass homepage with a compass illustration and an invitation to start the questionnaire',
-      width: 1917,
-      height: 906,
-    },
-    overview: 'Career Compass is a career guidance platform for students deciding which college courses and career paths to explore.',
-    features: ['A short questionnaire about the student', 'College-course suggestions based on their answers'],
-    tech: ['Vercel hosting'],
-    role: 'Our team built the student-facing career guidance website.',
-    links: [
-      { label: 'Live Demo', url: 'https://careercompassbu.vercel.app/' },
-      { label: 'GitHub', url: 'https://github.com/cmta09052005-bit/career-compass.git' },
-    ],
-  },
-];
 
 const projectsPanel = document.querySelector('#projects');
 const projectCardTemplate = document.querySelector('#project-card-template');
-const projectOverview = document.querySelector('#project-overview');
-
-function renderProjectVisual(container, project) {
-  if (project.image) {
-    const image = document.createElement('img');
-    Object.assign(image, project.image);
-    image.loading = 'lazy';
-    image.className = 'project-cover project-screenshot';
-    container.replaceChildren(image);
-    return;
-  }
-
-  const cover = document.createElement('div');
-  cover.className = 'project-cover';
-  const category = document.createElement('span');
-  const name = document.createElement('strong');
-  const result = document.createElement('span');
-  [category.textContent, result.textContent] = project.cover;
-  name.textContent = project.title;
-  cover.append(category, name, result);
-  container.replaceChildren(cover);
-}
-
-function appendProjectLinks(container, links) {
-  links.forEach(({ label, url }) => {
-    const link = document.createElement('a');
-    link.className = 'button';
-    link.textContent = label;
-    link.href = url;
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    container.append(link);
-  });
-}
-
-function renderOverviewList(list, values) {
-  list.replaceChildren(...values.map((value) => {
-    const item = document.createElement('li');
-    item.textContent = value;
-    return item;
-  }));
-}
-
-function showProjectOverview(project, trigger) {
-  projectOverview.querySelector('h2').textContent = project.title;
-  projectOverview.querySelector('[data-overview-description]').textContent = project.overview;
-  projectOverview.querySelector('[data-overview-role]').textContent = project.role;
-  renderOverviewList(projectOverview.querySelector('[data-overview-features]'), project.features);
-  const technology = projectOverview.querySelector('[data-overview-technology]');
-  technology.hidden = project.tech.length === 0;
-  renderOverviewList(technology.querySelector('ul'), project.tech);
-  const links = projectOverview.querySelector('[data-overview-links]');
-  links.replaceChildren();
-  links.hidden = project.links.length === 0;
-  appendProjectLinks(links, project.links);
-  renderProjectVisual(projectOverview.querySelector('[data-project-visual]'), project);
-  openPortfolioDialog(projectOverview, trigger);
-}
 
 projects.forEach((project) => {
   const card = projectCardTemplate.content.firstElementChild.cloneNode(true);
@@ -217,35 +121,28 @@ projects.forEach((project) => {
   renderProjectVisual(card.querySelector('[data-project-visual]'), project);
   appendProjectLinks(card.querySelector('.actions'), project.links);
 
-  const trigger = card.querySelector('button');
-  trigger.setAttribute('aria-label', 'View ' + project.title + ' overview');
-  card.addEventListener('click', (event) => {
-    if (!event.target.closest('a') && !projectOverview.open) showProjectOverview(project, trigger);
+  const link = card.querySelector('.project-detail-link');
+  link.href = 'project.html?slug=' + encodeURIComponent(project.slug);
+  link.setAttribute('aria-label', 'View project: ' + project.title);
+  link.addEventListener('click', (event) => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    try {
+      sessionStorage.setItem('portfolio-project-return', JSON.stringify({
+        slug: project.slug,
+        scroll: scrollY,
+      }));
+    } catch {}
   });
   projectsPanel.append(card);
 });
 
-if ('IntersectionObserver' in window && !motion.matches) {
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(({ target, isIntersecting }) => {
-      if (!isIntersecting) return;
-      target.classList.replace('reveal-pending', 'revealed');
-      observer.unobserve(target);
-    });
-  });
-  document.querySelectorAll('[data-reveal]').forEach((element) => {
-    if (element.getBoundingClientRect().top >= innerHeight) {
-      element.classList.add('reveal-pending');
-      observer.observe(element);
-    }
-  });
-}
+renderTechnologies(document.querySelector('#tools-and-technologies'));
+renderHobbies(document.querySelector('.hobby-grid'));
 
 const tabList = document.querySelector('.tab-list');
 const tabs = [...tabList.querySelectorAll('button')];
 const panels = tabs.map((tab) => document.getElementById(tab.dataset.tab));
-let visiblePanel = 0;
-let pendingTab;
+const requestedPanel = panels.findIndex((panel) => '#' + panel.id === location.hash);
 
 tabList.setAttribute('role', 'tablist');
 tabs.forEach((tab, index) => {
@@ -253,41 +150,40 @@ tabs.forEach((tab, index) => {
   tab.setAttribute('aria-controls', panels[index].id);
   panels[index].setAttribute('role', 'tabpanel');
   panels[index].tabIndex = 0;
-  panels[index].hidden = index !== 0;
-  const elements = panels[index].querySelectorAll(':scope > article, .skill');
-  elements.forEach((element, i) => element.style.setProperty('--stagger', Math.min(i, 9) * 35 + 'ms'));
 });
-function markTab(selected) {
+function activateTab(selected) {
   tabList.style.setProperty('--selected', selected);
   tabs.forEach((tab, index) => {
     tab.tabIndex = index === selected ? 0 : -1;
     tab.setAttribute('aria-selected', String(index === selected));
+    panels[index].hidden = index !== selected;
   });
+  queueNav();
 }
-function activateTab(selected) {
-  clearTimeout(pendingTab);
-  markTab(selected);
-  const current = panels[visiblePanel];
-  current.classList.remove('is-leaving');
-  if (visiblePanel === selected) return;
-  const incoming = panels[selected];
+activateTab(Math.max(0, requestedPanel));
+addEventListener('hashchange', () => {
+  const index = panels.findIndex((panel) => '#' + panel.id === location.hash);
+  if (index >= 0) activateTab(index);
+});
 
-  function showPanel() {
-    current.hidden = true;
-    current.classList.remove('is-leaving', 'is-entering');
-    incoming.hidden = false;
-    incoming.classList.add('is-entering');
-    visiblePanel = selected;
-    queueNav();
-  }
+setupMotion();
+setupSmoothScroll();
 
-  if (motion.matches) showPanel();
-  else {
-    current.classList.add('is-leaving');
-    pendingTab = setTimeout(showPanel, 185);
-  }
+const returningSlug = new URLSearchParams(location.search).get('from-project');
+if (returningSlug) {
+  history.replaceState(history.state, '', '#projects');
+  try {
+    const saved = JSON.parse(sessionStorage.getItem('portfolio-project-return'));
+    if (saved?.slug === returningSlug) {
+      sessionStorage.removeItem('portfolio-project-return');
+      addEventListener('pageshow', () => {
+        scrollTo({ top: saved.scroll, behavior: 'instant' });
+        const slug = encodeURIComponent(returningSlug);
+        projectsPanel.querySelector(`a[href="project.html?slug=${slug}"]`)?.focus({ preventScroll: true });
+      }, { once: true });
+    }
+  } catch {}
 }
-markTab(0);
 tabs.forEach((tab, index) => tab.addEventListener('click', () => activateTab(index)));
 tabList.addEventListener('keydown', (event) => {
   const index = tabs.indexOf(event.target);
@@ -380,7 +276,7 @@ document.querySelectorAll('.portfolio-dialog').forEach((dialog) => {
 document.querySelectorAll('dialog').forEach((dialog) => {
   const close = () => {
     if (dialog.classList.contains('is-closing')) return;
-    if (motion.matches) dialog.close();
+    if (reducedMotion.matches) dialog.close();
     else {
       dialog.classList.add('is-closing');
       setTimeout(() => {
