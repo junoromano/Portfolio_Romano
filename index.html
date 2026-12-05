@@ -12,27 +12,18 @@
       if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
     } catch {}
   </script>
-  <link rel="stylesheet" href="Style.css">
-  <script src="js/script.js" defer></script>
+  <link rel="stylesheet" href="Style.css?v=portfolio-motion-8">
+  <script src="js/script.js?v=portfolio-motion-8" type="module"></script>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
 </head>
 <body>
+  <canvas class="starfield" aria-hidden="true"></canvas>
+  <div class="motion-intro" aria-hidden="true"><span>Juno Alligah Romano</span></div>
   <svg class="icon-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" width="0" height="0">
     <symbol id="facebook-icon" viewBox="0 0 24 24"><path d="M14 21v-8h2.7l.4-3H14V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H8v3h2.6v8H14Z"/></symbol>
     <symbol id="linkedin-icon" viewBox="0 0 24 24"><path d="M6.5 8.4a1.9 1.9 0 1 0 0-3.8 1.9 1.9 0 0 0 0 3.8ZM5 10h3v9H5v-9Zm5 0h3v1.2c.5-.9 1.4-1.5 2.8-1.5 2.7 0 3.2 1.8 3.2 4V19h-3v-4.7c0-1.2-.2-2-1.4-2-1.3 0-1.6 1-1.6 2V19h-3v-9Z"/></symbol>
     <symbol id="github-icon" viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.86c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.99 1.03-2.69-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.03a9.58 9.58 0 0 1 5 0c1.91-1.3 2.75-1.03 2.75-1.03.55 1.38.2 2.4.1 2.65.64.7 1.03 1.6 1.03 2.69 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></symbol>
   </svg>
-  <div class="intro" aria-hidden="true">
-    <div class="intro-content">
-      <div class="intro-icons">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2-13-4 16"/></svg></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="3"/><path d="M5 20v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg></span>
-      </div>
-      <p class="intro-title"><span>Welcome to my</span><span>IT portfolio</span></p>
-      <p class="intro-label">Juno Alligah Romano</p>
-    </div>
-  </div>
-
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="wordmark" href="#home">juno<span>.romano</span></a>
@@ -41,6 +32,7 @@
       <a href="#home" aria-current="location">Home</a>
       <a href="#about">About</a>
       <a href="#portfolio">Portfolio</a>
+      <a href="#hobbies">Hobbies</a>
       <a href="#contact">Contact</a>
     </nav>
     <button class="icon-button theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" hidden>
@@ -52,35 +44,42 @@
   <main id="main">
     <section id="home" class="hero shell" aria-labelledby="hero-title">
       <div class="hero-copy">
-        <p class="eyebrow">✦ Juno Alligah Romano</p>
-        <h1 id="hero-title"><span>Information</span><span>Technology</span></h1>
-        <p class="hero-description">I’m an IT student at Bicol University Polangui interested in cybersecurity, networking, system administration, and embedded systems.</p>
+        <p class="eyebrow hero-motion-mask"><span class="hero-motion-line hero-name">✦ Juno Alligah Romano</span></p>
+        <h1 id="hero-title" aria-label="Information Technology"><span class="hero-motion-mask"><span class="hero-motion-line">Information</span></span><span class="hero-motion-mask"><span class="hero-motion-line">Technology</span></span></h1>
+        <p class="hero-role"><span aria-hidden="true">&gt;</span> <span class="role-space" aria-hidden="true">SQL &amp; Database Developer</span><span class="role-text">Cybersecurity Enthusiast</span></p>
+        <p class="hero-description hero-motion-mask"><span class="hero-motion-line">I’m an IT student at Bicol University Polangui interested in cybersecurity, back-end development, and SQL databases.</span></p>
       </div>
-      <figure class="portrait">
-        <img src="assets/images/juno-romano.webp" width="800" height="800" alt="Juno Alligah Romano" draggable="false" fetchpriority="high">
-        <img class="portrait-alternate" src="MyPicture/IMG_7974.jpeg" width="896" height="896" alt="" draggable="false">
-        <button class="portrait-toggle" type="button" aria-label="Toggle alternate portrait" aria-pressed="false" hidden></button>
-      </figure>
+      <div class="portrait-frame">
+        <figure class="portrait">
+          <img src="assets/images/juno-romano.webp" width="800" height="800" alt="Juno Alligah Romano" draggable="false" fetchpriority="high" decoding="async">
+          <div class="portrait-alternate-mask">
+            <img class="portrait-alternate" src="MyPicture/IMG_7974.jpeg" width="896" height="896" alt="" draggable="false" decoding="async">
+          </div>
+          <button class="portrait-toggle" type="button" aria-label="Toggle alternate portrait" aria-pressed="false" hidden></button>
+        </figure>
+      </div>
       <a class="scroll-cue" href="#about">Scroll <span aria-hidden="true">↓</span></a>
     </section>
 
     <section id="about" class="section shell" aria-labelledby="about-title">
       <div class="about-grid">
-        <div data-reveal>
+        <div>
           <p class="eyebrow">About me</p>
           <h2 id="about-title" class="about-title">Juno Alligah<br>Romano</h2>
-          <p class="intro-copy">I’m building a foundation in software development, networking, database management, and embedded systems. I want to apply what I’ve learned and build reliable solutions while continuing to grow through hands-on work.</p>
+          <p class="intro-copy">I’m building a foundation in cybersecurity, back-end development, and database management with SQL. I want to apply what I’ve learned and build reliable solutions while continuing to grow through hands-on work.</p>
           <div class="callout">BS Information Technology · Bicol University Polangui · Expected July 2027</div>
           <div class="actions">
             <a class="button solid" href="assets/cv/CV.pdf" data-view-cv aria-haspopup="dialog" aria-controls="cv-dialog">View CV</a>
             <a class="button" href="#portfolio" data-open-tab="projects">View Projects</a>
           </div>
         </div>
-        <figure class="about-image" data-reveal>
-          <img src="assets/images/juno-romano.webp" width="800" height="800" alt="Juno Alligah Romano" loading="lazy">
-        </figure>
+        <div class="about-image-frame">
+          <figure class="about-image">
+            <img src="assets/images/juno-romano.webp" width="800" height="800" alt="Juno Alligah Romano" decoding="async">
+          </figure>
+        </div>
       </div>
-      <div class="stats" data-reveal>
+      <div class="stats">
         <a class="card-hover" href="#portfolio" data-open-tab="projects"><span>◇</span><strong>2</strong><small>Web projects</small><span>↗</span></a>
         <a class="card-hover" href="#portfolio" data-open-tab="certificates"><span>◎</span><strong>6</strong><small>Certificate images</small><span>↗</span></a>
         <a class="card-hover" href="#portfolio" data-open-tab="certificates"><span>◷</span><strong>240</strong><small>Java training hours</small><span>↗</span></a>
@@ -95,28 +94,28 @@
     </section>
 
     <section id="interests" class="section shell" aria-labelledby="interests-title">
-      <header class="section-heading" data-reveal><h2 id="interests-title">Interests &amp; Skills</h2></header>
+      <header class="section-heading"><h2 id="interests-title">Interests &amp; Skills</h2></header>
       <div class="interest-grid">
-        <div class="card interest-group card-hover" data-reveal>
+        <div class="card interest-group card-hover">
           <h3>Skills</h3>
-          <ul class="chips"><li class="card-hover" tabindex="0">Canva</li><li class="card-hover" tabindex="0">Figma</li><li class="card-hover" tabindex="0">Subnetting and IP addressing</li><li class="card-hover" tabindex="0">Router and switch configuration</li><li class="card-hover" tabindex="0">Network troubleshooting</li><li class="card-hover" tabindex="0">Cisco Packet Tracer</li><li class="card-hover" tabindex="0">Microsoft Excel</li><li class="card-hover" tabindex="0">Microsoft Word</li><li class="card-hover" tabindex="0">Linux / Ubuntu basics</li></ul>
+          <ul class="chips"><li class="card-hover">Canva</li><li class="card-hover">Figma</li><li class="card-hover">Subnetting and IP addressing</li><li class="card-hover">Router and switch configuration</li><li class="card-hover">Network troubleshooting</li><li class="card-hover">Cisco Packet Tracer</li><li class="card-hover">Microsoft Excel</li><li class="card-hover">Microsoft Word</li><li class="card-hover">Linux / Ubuntu basics</li></ul>
         </div>
-        <div class="card interest-group card-hover" data-reveal>
+        <div class="card interest-group card-hover">
           <h3>Interests</h3>
-          <ul class="chips"><li class="card-hover" tabindex="0">Networking</li><li class="card-hover" tabindex="0">Cybersecurity and ethical hacking</li><li class="card-hover" tabindex="0">System administration</li><li class="card-hover" tabindex="0">Embedded systems</li><li class="card-hover" tabindex="0">Arduino and electronics tinkering</li></ul>
+          <ul class="chips"><li class="card-hover">Networking</li><li class="card-hover">Cybersecurity and ethical hacking</li><li class="card-hover">System administration</li><li class="card-hover">Embedded systems</li><li class="card-hover">Arduino and electronics tinkering</li></ul>
         </div>
       </div>
     </section>
 
     <section id="portfolio" class="section shell" aria-labelledby="portfolio-title">
-      <header class="section-heading" data-reveal>
+      <header class="section-heading">
         <h2 id="portfolio-title">Portfolio Showcase</h2>
         <p>Explore my projects, certifications, and technical skills.</p>
       </header>
-      <div class="tab-list" aria-label="Portfolio sections" data-reveal>
+      <div class="tab-list" aria-label="Portfolio sections">
         <button type="button" id="tab-projects" data-tab="projects">Projects</button>
         <button type="button" id="tab-certificates" data-tab="certificates">Certifications</button>
-        <button type="button" id="tab-stack" data-tab="stack">Tech Stack</button>
+        <button type="button" id="tab-tools-and-technologies" data-tab="tools-and-technologies">Tools &amp; Technologies</button>
       </div>
 
       <section class="tab-panel card-grid" id="projects" aria-labelledby="tab-projects">
@@ -171,29 +170,20 @@
         </article>
       </section>
 
-      <section class="tab-panel" id="stack" aria-labelledby="tab-stack">
-        <ul class="skill-grid">
-          <li class="card skill card-hover"><span class="icon-tile"><img src="assets/icons/html5.jpg" width="36" height="36" alt="" loading="lazy"></span><span>HTML5</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="assets/icons/sql.jpg" width="36" height="36" alt="" loading="lazy"></span><span>SQL</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images.jpg" width="36" height="36" alt="" loading="lazy"></span><span>C++</span></li>
-          <li class="card skill card-hover"><span class="skill-monogram" aria-hidden="true">Java</span><span>Java</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images.png" width="36" height="36" alt="" loading="lazy"></span><span>C#</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%281%29.jpg" width="36" height="36" alt="" loading="lazy"></span><span>JavaScript</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%281%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Next.js</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%282%29.png" width="36" height="36" alt="" loading="lazy"></span><span>GitHub</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%283%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Git</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%284%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Vercel</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%285%29.png" width="36" height="36" alt="" loading="lazy"></span><span>Node.js</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%286%29.png" width="36" height="36" alt="" loading="lazy"></span><span>PostgreSQL</span></li>
-          <li class="card skill card-hover"><span class="icon-tile"><img src="icons/images%20%287%29.png" width="36" height="36" alt="" loading="lazy"></span><span>MongoDB</span></li>
-        </ul>
+      <section class="tab-panel technology-groups" id="tools-and-technologies" aria-labelledby="tab-tools-and-technologies">
+        <h3>Tools &amp; Technologies</h3>
       </section>
     </section>
 
+    <section id="hobbies" class="section shell" aria-labelledby="hobbies-title">
+      <header class="section-heading"><h2 id="hobbies-title">Hobbies</h2></header>
+      <div class="hobby-grid"></div>
+    </section>
+
     <section id="contact" class="section shell" aria-labelledby="contact-title">
-      <header class="section-heading" data-reveal><h2 id="contact-title">Contact Me</h2></header>
+      <header class="section-heading"><h2 id="contact-title">Contact Me</h2></header>
       <div class="contact-grid">
-        <form class="card contact-form" action="mailto:junoalligahromano0306@gmail.com" method="post" enctype="text/plain" data-reveal>
+        <form class="card contact-form" action="mailto:junoalligahromano0306@gmail.com" method="post" enctype="text/plain">
           <h3>Get in touch</h3>
           <p>Open a draft in your email app to send me a message.</p>
           <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required>
@@ -201,7 +191,7 @@
           <label for="message">Your message</label><textarea id="message" name="message" rows="4" required></textarea>
           <button class="button solid" type="submit">Open email draft</button>
         </form>
-        <div class="card contact-details" data-reveal>
+        <div class="card contact-details">
           <h3>Contact details</h3>
           <address>
             <div><span class="icon-tile"><img src="assets/icons/email.jpg" width="32" height="32" alt="" loading="lazy"></span><p><strong>Email</strong><a href="mailto:junoalligahromano0306@gmail.com">junoalligahromano0306@gmail.com</a><a href="mailto:jabr2023-5962-73993@bicol-u.edu.ph">jabr2023-5962-73993@bicol-u.edu.ph</a></p></div>
@@ -233,41 +223,17 @@
     <figure><img alt=""><figcaption id="lightbox-title"></figcaption></figure>
   </dialog>
   <template id="project-card-template">
-    <article class="card project card-hover" data-overview-card data-reveal>
+    <article class="card project card-hover">
       <div data-project-visual></div>
       <div class="project-copy">
         <h3></h3>
         <p></p>
         <div class="actions">
-          <button class="button solid" type="button" aria-haspopup="dialog" aria-controls="project-overview">View Overview</button>
+          <a class="button solid project-detail-link">View Project</a>
         </div>
       </div>
     </article>
   </template>
-
-  <dialog id="project-overview" class="portfolio-dialog card" aria-labelledby="project-overview-title">
-    <button class="close-dialog" type="button" aria-label="Close project overview" autofocus>×</button>
-    <div class="portfolio-dialog-content project-overview-content">
-      <div class="project-overview-copy">
-        <h2 id="project-overview-title"></h2>
-        <p data-overview-description></p>
-        <section aria-labelledby="project-features">
-          <h3 id="project-features">Project highlights</h3>
-          <ul data-overview-features></ul>
-        </section>
-        <section aria-labelledby="project-tech" data-overview-technology>
-          <h3 id="project-tech">Technology</h3>
-          <ul class="chips"></ul>
-        </section>
-        <section aria-labelledby="project-role">
-          <h3 id="project-role">Contribution</h3>
-          <p data-overview-role></p>
-        </section>
-        <div class="actions" data-overview-links></div>
-      </div>
-      <div class="project-overview-visual" data-project-visual></div>
-    </div>
-  </dialog>
 
   <dialog id="cv-dialog" class="portfolio-dialog card" aria-labelledby="cv-title">
     <header class="cv-header">

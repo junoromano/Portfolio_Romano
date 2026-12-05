@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Project details from Juno Alligah Romano’s IT portfolio.">
+  <title>Project | Juno Romano</title>
+  <link rel="stylesheet" href="Style.css?v=portfolio-motion-8">
+  <script src="js/project-detail.js?v=portfolio-motion-8" type="module"></script>
+  <noscript><style>.reveal { opacity: 1 !important; transform: none !important; }</style></noscript>
+</head>
+<body class="project-page">
+  <canvas class="starfield" aria-hidden="true"></canvas>
+  <main class="shell project-detail">
+    <a class="button project-back" href="./#projects">← Back</a>
+    <noscript><p>Enable JavaScript to view project details.</p></noscript>
+    <h1 data-project-missing hidden>Project unavailable</h1>
+    <article aria-labelledby="project-title" hidden>
+      <div class="project-detail-hero">
+        <div class="project-detail-copy">
+          <h1 id="project-title"></h1>
+          <p data-project-description></p>
+          <dl class="project-stats">
+            <div class="card"><dt>Technologies used</dt><dd data-tech-count></dd></div>
+            <div class="card"><dt>Key features</dt><dd data-feature-count></dd></div>
+          </dl>
+          <div class="actions" data-project-links></div>
+        </div>
+        <div data-project-visual></div>
+      </div>
+      <div class="project-detail-sections">
+        <section class="card project-detail-panel" aria-labelledby="project-tech">
+          <h2 id="project-tech">Technologies Used</h2>
+          <ul class="chips" data-project-tech></ul>
+          <p data-no-tech hidden>Technology details haven’t been listed yet.</p>
+        </section>
+        <section class="card project-detail-panel" aria-labelledby="project-features">
+          <h2 id="project-features">Key Features</h2>
+          <ul data-project-features></ul>
+        </section>
+      </div>
+      <section class="card project-detail-panel" aria-labelledby="project-role">
+        <h2 id="project-role">Contribution</h2>
+        <p data-project-role></p>
+      </section>
+    </article>
+  </main>
+</body>
+</html>
